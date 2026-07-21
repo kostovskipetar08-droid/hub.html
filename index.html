@@ -14,161 +14,268 @@
         linear-gradient(to bottom, #3e2723, #1e130c);
       color: #f4e8d3;
       font-family: 'Georgia', serif;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
       min-height: 100vh;
-      padding: 20px 0; /* Тргнат е страничниот простор за да може да се скрола до крај */
-      overflow-x: hidden;
-    }
-
-    .header-container {
-      text-align: center;
-      margin-bottom: 20px;
-    }
-
-    h1 {
-      font-size: 2.2rem;
-      color: #e8d0a9;
-      text-shadow: 2px 2px 8px rgba(0,0,0,0.9);
-      border-bottom: 2px solid #c4965c;
-      padding-bottom: 10px;
-      margin: 0 20px;
-    }
-
-    .swipe-hint {
-      font-size: 0.9rem;
-      color: #c4965c;
-      margin-top: 10px;
-      font-style: italic;
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0% { opacity: 0.4; }
-      50% { opacity: 1; }
-      100% { opacity: 0.4; }
-    }
-
-    /* СКРОЛАЧКОТО МЕНИ ЗА ТЕЛЕФОН */
-    .hub-menu {
       display: flex;
-      gap: 20px;
-      width: 100%;
-      padding: 20px;
-      overflow-x: auto; /* Овозможува хоризонтално скролање */
-      scroll-snap-type: x mandatory; /* Прави картичките да "заглавуваат" на средина */
-      scroll-behavior: smooth;
-      
-      /* Сокривање на линијата за скролање за да изгледа почисто */
-      scrollbar-width: none; 
-      -ms-overflow-style: none;  
-    }
-    .hub-menu::-webkit-scrollbar {
-      display: none; 
+      flex-direction: column;
+      padding-bottom: 90px; /* Место за долушното фиксно мени */
     }
 
-    /* ДИЗАЈН НА КАРТИЧКИТЕ (КОПЧИЊАТА) */
-    .btn-card {
-      background: linear-gradient(145deg, #4a2f1d, #2b1b10);
+    /* ГОРЕН ДЕЛ (ХЕДЕР) */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 20px;
+      background: rgba(20, 11, 5, 0.9);
+      border-bottom: 2px solid #5c3a21;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.4rem;
+      font-weight: bold;
       color: #e8d0a9;
+    }
+
+    .user-badge {
+      background: #4a2f1d;
+      border: 1px solid #c4965c;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      color: #f4e8d3;
+    }
+
+    /* ГЛАВНА СОДРИНА */
+    .main-container {
+      padding: 20px;
+      max-width: 800px;
+      margin: 0 auto;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    /* ИСТАКНАТА КАРТИЧКА НА ВРВОТ (Како Загатките на Chess.com) */
+    .hero-card {
+      background: linear-gradient(135deg, #4a2f1d, #2b1b10);
       border: 2px solid #c4965c;
-      border-radius: 15px;
+      border-radius: 14px;
+      padding: 25px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
       text-decoration: none;
+      color: #f4e8d3;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .hero-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 35px rgba(196, 150, 92, 0.3);
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #e8d0a9;
+    }
+
+    .hero-icon {
+      font-size: 2.5rem;
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      color: #d8b486;
+      opacity: 0.9;
+    }
+
+    .solve-btn {
+      background: #c4965c;
+      color: #1a0f07;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: bold;
       text-align: center;
+      align-self: flex-start;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    /* СЕКЦИЈА ЗА СТАТУСИ / БРЗИ КОПЧИЊА (Како Bullet, Blitz, Rapid) */
+    .section-title {
+      font-size: 1.2rem;
+      color: #c4965c;
+      margin-bottom: -10px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+
+    @media (min-width: 600px) {
+      .stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .stat-card {
+      background: rgba(43, 27, 16, 0.85);
+      border: 2px solid #5c3a21;
+      border-radius: 10px;
+      padding: 20px 15px;
+      text-align: center;
+      text-decoration: none;
+      color: #f4e8d3;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.8);
-      transition: all 0.3s ease;
-      
-      /* Димензии за телефон - Големи картички */
-      min-width: 75vw; /* Зафаќа 75% од екранот за да се гледа дека има следно */
-      height: 320px;
-      scroll-snap-align: center; /* Се центрира при скролање */
-      flex: 0 0 auto;
+      gap: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+      transition: all 0.2s ease;
     }
 
-    .btn-icon {
-      font-size: 4.5rem;
-      margin-bottom: 15px;
-      text-shadow: 0 5px 15px rgba(0,0,0,0.6);
-      transition: all 0.3s ease;
+    .stat-card:hover {
+      background: #4a2f1d;
+      border-color: #c4965c;
+      transform: translateY(-2px);
     }
 
-    .btn-title {
-      font-size: 1.6rem;
+    .stat-icon {
+      font-size: 2rem;
+    }
+
+    .stat-name {
+      font-size: 1.1rem;
       font-weight: bold;
-      margin-bottom: 10px;
     }
 
-    .btn-desc {
-      font-size: 0.95rem;
-      color: #d8b486;
-      padding: 0 20px;
-      opacity: 0.8;
+    .stat-sub {
+      font-size: 0.8rem;
+      color: #c4965c;
     }
 
-    .btn-card:hover {
-      background: linear-gradient(145deg, #5c3a21, #382215);
-      border-color: #e8d0a9;
-      transform: translateY(-5px);
-      box-shadow: 0 15px 30px rgba(196, 150, 92, 0.3);
+    /* ДОЛНО ФИКСНО ТАБ-МЕНИ (Како апликацииве) */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(20, 11, 5, 0.95);
+      border-top: 2px solid #5c3a21;
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 0;
+      box-shadow: 0 -5px 20px rgba(0,0,0,0.8);
+      z-index: 1000;
     }
 
-    /* ДЕСКТОП ВЕРЗИЈА (Ако се отвори на Компјутер) */
-    @media (min-width: 768px) {
-      h1 { font-size: 3.5rem; }
-      .swipe-hint { display: none; /* Го криеме текстот за скролање на компјутер */ }
-      
-      .hub-menu {
-        justify-content: center; /* Ги центрира сите на средина */
-        overflow-x: visible;
-        flex-wrap: wrap;
-        max-width: 1100px;
-      }
+    .nav-item {
+      color: #b59876;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 0.75rem;
+      gap: 4px;
+      transition: color 0.2s;
+    }
 
-      .btn-card {
-        min-width: 300px;
-        max-width: 320px;
-        height: 380px;
-      }
+    .nav-item span {
+      font-size: 1.3rem;
+    }
+
+    .nav-item:hover, .nav-item.active {
+      color: #e8d0a9;
     }
   </style>
 </head>
 <body>
 
-  <div class="header-container">
-    <h1>Шаховски Центар</h1>
-    <div class="swipe-hint">👈 Лизгај лево-десно за менито 👉</div>
-  </div>
+  <!-- Хедер -->
+  <header>
+    <div class="logo-area">
+      <span>♟️</span> Шах Центар
+    </div>
+    <div class="user-badge">
+      👑 Главно Мени
+    </div>
+  </header>
 
-  <div class="hub-menu">
+  <!-- Содржина -->
+  <div class="main-container">
     
-    <!-- Картичка 1 -->
-    <a href="https://kostovskipetar08-droid.github.io/openingschess/" class="btn-card">
-      <div class="btn-icon">♟️</div>
-      <div class="btn-title">Отворања</div>
-      <div class="btn-desc">Усоврши ги првите потези и стекни предност.</div>
-    </a>
-    
-    <!-- Картичка 2 -->
-    <a href="https://kostovskipetar08-droid.github.io/Puzzles.chess/" class="btn-card">
-      <div class="btn-icon">🧩</div>
-      <div class="btn-title">Загатки</div>
-      <div class="btn-desc">Тренирај ја твојата тактика и визија на таблата.</div>
-    </a>
-    
-    <!-- Картичка 3 -->
-    <a href="https://kostovskipetar08-droid.github.io/glowing-octo-robot.v/" class="btn-card">
-      <div class="btn-icon">🤖</div>
-      <div class="btn-title">Играј Шах</div>
-      <div class="btn-desc">Тестирај ги своите вештини против компјутер.</div>
+    <!-- Главна истакната картичка (Загатки) -->
+    <a href="https://kostovskipetar08-droid.github.io/Puzzles.chess/" class="hero-card">
+      <div class="hero-top">
+        <div class="hero-title">Шаховски Загатки</div>
+        <div class="hero-icon">🧩</div>
+      </div>
+      <div class="hero-desc">Решавај секојдневни тактики, вежбај го интелектот и развиј ја твојата визија на таблата.</div>
+      <div class="solve-btn">Реши сега!</div>
     </a>
 
+    <!-- Брзи менија (Отворања и Играње) -->
+    <div class="section-title">Мени на играта</div>
+    
+    <div class="stats-grid">
+      <a href="https://kostovskipetar08-droid.github.io/openingschess/" class="stat-card">
+        <div class="stat-icon">📖</div>
+        <div class="stat-name">Отворања</div>
+        <div class="stat-sub">Научи нови потези</div>
+      </a>
+
+      <a href="https://kostovskipetar08-droid.github.io/glowing-octo-robot.v/" class="stat-card">
+        <div class="stat-icon">🤖</div>
+        <div class="stat-name">Играј Шах</div>
+        <div class="stat-sub">Против компјутер</div>
+      </a>
+
+      <a href="https://kostovskipetar08-droid.github.io/Puzzles.chess/" class="stat-card">
+        <div class="stat-icon">🧩</div>
+        <div class="stat-name">Загатки</div>
+        <div class="stat-sub">Тактички вежби</div>
+      </a>
+    </div>
+
   </div>
+
+  <!-- Долно фиксно мени (Bottom Nav Bar како на сликата) -->
+  <nav class="bottom-nav">
+    <a href="index.html" class="nav-item active">
+      <span>🏠</span>
+      Почеток
+    </a>
+    <a href="https://kostovskipetar08-droid.github.io/Puzzles.chess/" class="nav-item">
+      <span>🧩</span>
+      Загатки
+    </a>
+    <a href="https://kostovskipetar08-droid.github.io/openingschess/" class="nav-item">
+      <span>📖</span>
+      Отворања
+    </a>
+    <a href="https://kostovskipetar08-droid.github.io/glowing-octo-robot.v/" class="nav-item">
+      <span>🤖</span>
+      Играј
+    </a>
+  </nav>
 
 </body>
 </html>
+
