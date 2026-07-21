@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Chess Master Hub</title>
+  <title>Шаховско мени</title>
   <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
       background-color: #2b1b10;
       background-image: 
@@ -17,60 +19,62 @@
       align-items: center;
       justify-content: center;
       min-height: 100vh;
-      margin: 0;
+      padding: 20px;
     }
 
     h1 {
-      font-size: 2.5rem;
-      margin-bottom: 40px;
+      font-size: 2.2rem;
+      margin-bottom: 30px;
+      color: #e8d0a9;
       text-shadow: 2px 2px 5px rgba(0,0,0,0.8);
       border-bottom: 2px solid #c4965c;
       padding-bottom: 10px;
+      text-align: center;
     }
 
     .hub-container {
       background: rgba(43, 27, 16, 0.9);
       border: 3px solid #5c3a21;
-      padding: 40px;
+      padding: 30px 20px;
       border-radius: 12px;
       box-shadow: 0 15px 40px rgba(0,0,0,0.8);
       display: flex;
       flex-direction: column;
-      gap: 20px;
-      width: 90%;
-      max-width: 400px;
+      gap: 18px;
+      width: 100%;
+      max-width: 420px;
     }
 
     .btn {
       background: #4a2f1d;
       color: #e8d0a9;
       border: 1px solid #7a4f32;
-      padding: 20px;
+      padding: 18px;
       border-radius: 8px;
-      font-size: 1.2rem;
+      font-size: 1.1rem;
       font-weight: bold;
       text-decoration: none;
       text-align: center;
-      transition: all 0.3s;
-      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
     }
 
     .btn:hover {
       background: #c4965c;
       color: #1a0f07;
-      transform: scale(1.02);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.6);
     }
   </style>
 </head>
 <body>
 
-  <h1>Chess Master Hub</h1>
+  <h1>Шах</h1>
 
   <div class="hub-container">
-    <!-- Replace the links below with your actual website URLs -->
-    <a href="index.html" class="btn">Openings Masterclass</a>
-    <a href="your-second-project.html" class="btn">Chess Tactics Trainer</a>
-    <a href="https://kostovskipetar08-droid.github.io/glowing-octo-robot.v/" class="btn">Endgame Drills</a>
+    <a href="https://kostovskipetar08-droid.github.io/openingschess/" class="btn">♟️ Отваранја</a>
+    <a href="https://kostovskipetar08-droid.github.io/Puzzles.chess/" class="btn">🧩 Решувај Проблеми</a>
+    <a href="https://kostovskipetar08-droid.github.io/glowing-octo-robot.v/" class="btn">Играј Шах</a>
   </div>
 
 </body>
