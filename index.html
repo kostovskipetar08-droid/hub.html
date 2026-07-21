@@ -19,74 +19,155 @@
       align-items: center;
       justify-content: center;
       min-height: 100vh;
-      padding: 20px;
+      padding: 20px 0; /* Тргнат е страничниот простор за да може да се скрола до крај */
+      overflow-x: hidden;
+    }
+
+    .header-container {
+      text-align: center;
+      margin-bottom: 20px;
     }
 
     h1 {
-      font-size: 2.5rem;
-      margin-bottom: 30px;
+      font-size: 2.2rem;
       color: #e8d0a9;
       text-shadow: 2px 2px 8px rgba(0,0,0,0.9);
       border-bottom: 2px solid #c4965c;
       padding-bottom: 10px;
-      text-align: center;
+      margin: 0 20px;
     }
 
-    .hub-container {
-      background: rgba(26, 15, 7, 0.85); 
-      border: 3px solid #5c3a21;
-      padding: 35px 25px;
-      border-radius: 12px;
-      box-shadow: 0 15px 40px rgba(0,0,0,0.9);
+    .swipe-hint {
+      font-size: 0.9rem;
+      color: #c4965c;
+      margin-top: 10px;
+      font-style: italic;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 0.4; }
+      50% { opacity: 1; }
+      100% { opacity: 0.4; }
+    }
+
+    /* СКРОЛАЧКОТО МЕНИ ЗА ТЕЛЕФОН */
+    .hub-menu {
       display: flex;
-      flex-direction: column;
       gap: 20px;
       width: 100%;
-      max-width: 450px;
+      padding: 20px;
+      overflow-x: auto; /* Овозможува хоризонтално скролање */
+      scroll-snap-type: x mandatory; /* Прави картичките да "заглавуваат" на средина */
+      scroll-behavior: smooth;
+      
+      /* Сокривање на линијата за скролање за да изгледа почисто */
+      scrollbar-width: none; 
+      -ms-overflow-style: none;  
+    }
+    .hub-menu::-webkit-scrollbar {
+      display: none; 
     }
 
-    .btn {
+    /* ДИЗАЈН НА КАРТИЧКИТЕ (КОПЧИЊАТА) */
+    .btn-card {
       background: linear-gradient(145deg, #4a2f1d, #2b1b10);
       color: #e8d0a9;
       border: 2px solid #c4965c;
-      padding: 20px;
-      border-radius: 8px;
-      font-size: 1.2rem;
-      font-weight: bold;
+      border-radius: 15px;
       text-decoration: none;
       text-align: center;
-      transition: all 0.3s ease;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.8);
+      transition: all 0.3s ease;
+      
+      /* Димензии за телефон - Големи картички */
+      min-width: 75vw; /* Зафаќа 75% од екранот за да се гледа дека има следно */
+      height: 320px;
+      scroll-snap-align: center; /* Се центрира при скролање */
+      flex: 0 0 auto;
     }
 
-    .btn:hover {
+    .btn-icon {
+      font-size: 4.5rem;
+      margin-bottom: 15px;
+      text-shadow: 0 5px 15px rgba(0,0,0,0.6);
+      transition: all 0.3s ease;
+    }
+
+    .btn-title {
+      font-size: 1.6rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .btn-desc {
+      font-size: 0.95rem;
+      color: #d8b486;
+      padding: 0 20px;
+      opacity: 0.8;
+    }
+
+    .btn-card:hover {
       background: linear-gradient(145deg, #5c3a21, #382215);
-      color: #fff;
-      transform: translateY(-3px);
-      box-shadow: 0 8px 20px rgba(196, 150, 92, 0.4);
+      border-color: #e8d0a9;
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(196, 150, 92, 0.3);
+    }
+
+    /* ДЕСКТОП ВЕРЗИЈА (Ако се отвори на Компјутер) */
+    @media (min-width: 768px) {
+      h1 { font-size: 3.5rem; }
+      .swipe-hint { display: none; /* Го криеме текстот за скролање на компјутер */ }
+      
+      .hub-menu {
+        justify-content: center; /* Ги центрира сите на средина */
+        overflow-x: visible;
+        flex-wrap: wrap;
+        max-width: 1100px;
+      }
+
+      .btn-card {
+        min-width: 300px;
+        max-width: 320px;
+        height: 380px;
+      }
     }
   </style>
 </head>
 <body>
 
-  <h1>Шаховски Центар</h1>
+  <div class="header-container">
+    <h1>Шаховски Центар</h1>
+    <div class="swipe-hint">👈 Лизгај лево-десно за менито 👉</div>
+  </div>
 
-  <div class="hub-container">
-    <a href="https://kostovskipetar08-droid.github.io/openingschess/" class="btn">
-      ♟️ Отворања
+  <div class="hub-menu">
+    
+    <!-- Картичка 1 -->
+    <a href="https://kostovskipetar08-droid.github.io/openingschess/" class="btn-card">
+      <div class="btn-icon">♟️</div>
+      <div class="btn-title">Отворања</div>
+      <div class="btn-desc">Усоврши ги првите потези и стекни предност.</div>
     </a>
     
-    <a href="https://kostovskipetar08-droid.github.io/Puzzles.chess/" class="btn">
-      🧩 Шаховски Загатки
+    <!-- Картичка 2 -->
+    <a href="https://kostovskipetar08-droid.github.io/Puzzles.chess/" class="btn-card">
+      <div class="btn-icon">🧩</div>
+      <div class="btn-title">Загатки</div>
+      <div class="btn-desc">Тренирај ја твојата тактика и визија на таблата.</div>
     </a>
     
-    <a href="https://kostovskipetar08-droid.github.io/glowing-octo-robot.v/" class="btn">
-      🤖 Играј Шах
+    <!-- Картичка 3 -->
+    <a href="https://kostovskipetar08-droid.github.io/glowing-octo-robot.v/" class="btn-card">
+      <div class="btn-icon">🤖</div>
+      <div class="btn-title">Играј Шах</div>
+      <div class="btn-desc">Тестирај ги своите вештини против компјутер.</div>
     </a>
+
   </div>
 
 </body>
